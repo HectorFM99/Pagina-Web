@@ -194,12 +194,14 @@ hr { width: 100%; height: 1px; margin: 28px 0; border: 0; background: var(--line
 .tarjeta { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .tarjeta-destacada { grid-column: span 2; }
 .tarjeta:hover { border-color: var(--accent); }
-.imagen-proyecto { height: 220px; background-position: center; background-size: cover; border-bottom: 1px solid var(--line); }
-.imagen-proyecto { overflow: hidden; }
+/* Las capturas son 1256x700: se respeta esa proporcion para que no se deformen ni recorten de mas */
+.imagen-proyecto { aspect-ratio: 1256 / 700; overflow: hidden; background: var(--paper-deep); border-bottom: 1px solid var(--line); }
 .imagen-proyecto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s ease; }
 .tarjeta:hover .imagen-proyecto img { transform: scale(1.04); }
-.imagen-1 { background-image: linear-gradient(135deg, rgba(32,32,29,.86), rgba(199,91,61,.65)), url("../assets/images/Fondo.jpg"); }
-.imagen-2, .imagen-3, .imagen-4 { background: var(--paper-deep); }
+/* Tarjetas anchas: imagen a la izquierda y texto a la derecha */
+.tarjeta-destacada { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.tarjeta-destacada .imagen-proyecto { display: flex; align-items: center; aspect-ratio: auto; padding: 28px; border-bottom: 0; border-right: 1px solid var(--line); }
+.tarjeta-destacada .imagen-proyecto img { height: auto; aspect-ratio: 1256 / 700; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 14px 30px rgba(32, 32, 29, .12); }
 .contenido-tarjeta { display: flex; flex-direction: column; min-height: 240px; padding: 25px; }
 .tags-proyecto { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 17px; }
 .tag { color: var(--accent-dark); border-color: rgba(142,60,44,.35); }
@@ -291,8 +293,9 @@ hr { width: 100%; height: 1px; margin: 28px 0; border: 0; background: var(--line
   .hero::after { right: 5%; bottom: 4%; width: 58px; height: 58px; }
   .bio-grid, .contactos-sociales { grid-template-columns: 1fr; }
   .grid-proyectos { grid-template-columns: 1fr; gap: 16px; margin-top: 38px; }
-  .tarjeta-destacada { grid-column: auto; }
-  .imagen-proyecto { height: 170px; }
+  .tarjeta-destacada { grid-column: auto; display: block; }
+  .tarjeta-destacada .imagen-proyecto { display: block; aspect-ratio: 1256 / 700; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .tarjeta-destacada .imagen-proyecto img { height: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .pie-pagina { flex-direction: column; padding: 24px 18px; }
   .pie-pagina p { text-align: left; }
 }
