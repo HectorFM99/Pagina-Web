@@ -1,0 +1,225 @@
+/* ==================== PREVIEWS INTERACTIVAS ANIMADAS ==================== */
+
+.imagen-proyecto {
+    position: relative;
+    height: 220px;
+    background: var(--paper-deep);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Base interactive preview container */
+.preview-interactive {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    font-family: inherit;
+    user-select: none;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(245,243,239,0.95), rgba(235,231,225,0.95));
+}
+
+/* Simulated Browser Header */
+.preview-browser-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: rgba(32, 32, 29, 0.06);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+    z-index: 2;
+}
+
+.preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d1cdc7;
+}
+.preview-dot:nth-child(1) { background: #e06c75; }
+.preview-dot:nth-child(2) { background: #e5c07b; }
+.preview-dot:nth-child(3) { background: #98c379; }
+
+.preview-url {
+    margin-left: 8px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: var(--white);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    width: 140px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* --- Preview 1: Página Web (Portfolio / Code Editor) --- */
+.preview-portfolio {
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+    color: #abb2bf;
+    padding: 38px 16px 16px;
+    font-family: Consolas, monospace;
+    font-size: 0.75rem;
+}
+
+.preview-code-line {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+    animation: fadeInCode 2s infinite alternate;
+}
+
+.preview-code-num {
+    color: #5c6370;
+}
+
+.preview-code-text span.keyword { color: #c678dd; }
+.preview-code-text span.string { color: #98c379; }
+.preview-code-text span.prop { color: #e06c75; }
+
+@keyframes fadeInCode {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+/* --- Preview 2: La Sobremesa (Tablero y piezas flotantes) --- */
+.preview-board {
+    background: linear-gradient(135deg, #f3efe6 0%, #e6dfd1 100%);
+    padding: 38px 16px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    align-content: center;
+    justify-items: center;
+}
+
+.preview-tile {
+    width: 36px;
+    height: 36px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    animation: floatTile 3s ease-in-out infinite alternate;
+}
+
+.preview-tile:nth-child(even) {
+    background: var(--paper);
+    animation-delay: 1.5s;
+}
+
+@keyframes floatTile {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-4px) scale(1.04); }
+}
+
+/* --- Preview 3: Rastro (E-commerce Cards) --- */
+.preview-ecommerce {
+    background: linear-gradient(135deg, #f7f5f0 0%, #eae4d9 100%);
+    padding: 38px 14px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-card-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    width: 110px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    animation: slideCard 4s ease-in-out infinite alternate;
+}
+
+.preview-card-item:nth-child(2) {
+    animation-delay: 2s;
+    background: var(--paper);
+}
+
+.preview-item-img {
+    height: 44px;
+    background: #e2ddd5;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.preview-item-price {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+@keyframes slideCard {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-6px); }
+}
+
+/* --- Preview 4: FitVal (Fitness Tracker / Progress) --- */
+.preview-fitness {
+    background: linear-gradient(135deg, #eef4f1 0%, #dbe8e2 100%);
+    padding: 38px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.preview-stat-row {
+    background: var(--white);
+    border: 1px solid #c5d8ce;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2c4a3e;
+    box-shadow: 0 2px 8px rgba(44,74,62,0.06);
+    animation: pulseStat 2.5s ease-in-out infinite alternate;
+}
+
+.preview-stat-row:nth-child(2) {
+    animation-delay: 1.25s;
+}
+
+.preview-progress-bar {
+    height: 5px;
+    background: #dbe8e2;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.preview-progress-fill {
+    height: 100%;
+    background: #315d57;
+    width: 75%;
+    border-radius: 999px;
+    animation: fillBar 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseStat {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+@keyframes fillBar {
+    0% { width: 50%; }
+    100% { width: 90%; }
+}
