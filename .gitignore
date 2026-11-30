@@ -6,3 +6,6 @@ node_modules/
 
 # Carpeta de skill local (no subir al repo)
 ui-ux-pro-max-skill/
+
+#antislop
+anti-slop/
