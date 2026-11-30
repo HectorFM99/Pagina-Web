@@ -10,9 +10,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="cyber-body">
+<body>
 
     <!-- Scroll progress bar -->
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -24,12 +24,16 @@
                 <img src="assets/images/imagen-para-enlace.png" alt="Logo corporativo">
             </a>
 
+            <button class="boton-menu" type="button" aria-expanded="false" aria-controls="navApartados">
+                <span class="etiqueta-menu">Menú</span>
+                <span class="icono-menu" aria-hidden="true"><span></span><span></span></span>
+            </button>
             <ul class="nav-apartados" id="navApartados">
-                <li><a class="nav-link" href="#index">Index</a></li>
-                <li><a class="nav-link" href="#sobre-mi">Sobre Mí</a></li>
+                <li><a class="nav-link" href="#index">Inicio</a></li>
+                <li><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
                 <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
-                <li><a class="nav-link" href="#estudios-certificados">Estudios y Certificados</a></li>
-                <li><a class="nav-link" href="#contactos">Contactos</a></li>
+                <li><a class="nav-link" href="#estudios-certificados">Formación</a></li>
+                <li><a class="nav-link" href="#contactos">Contacto</a></li>
             </ul>
         </nav>
     </header>
@@ -39,9 +43,9 @@
         <!-- ==================== INDEX / HERO ==================== -->
         <section id="index" class="seccion hero">
             <div class="cyber-badge-container centrado reveal">
-                <span class="cyber-badge">[SYS_STATUS: ONLINE // PORTFOLIO_V3.0]</span>
+                <span class="cyber-badge">Desarrollo web y videojuegos</span>
             </div>
-            <h1 class="centrado reveal titulo glitch" data-glitch="Hector Franco Magallo">Hector Franco Magallo</h1>
+            <h1 class="centrado reveal titulo">Hector Franco Magallo</h1>
             <p class="centrado reveal subtitulo">Desarrollador Full Stack en formación</p>
             <div class="centrado stack-badges reveal">
                 <span class="badge stack">HTML5</span>
@@ -54,11 +58,11 @@
                 Hola, soy <strong>Hector Franco Magallo</strong>. Desarrollador web enfocado en crear experiencias digitales funcionales, limpias y orientadas a resultados.
             </p>
             <div class="centrado reveal cta-hero">
-                <a href="#sobre-mi" class="btn-primary">Conocer más →</a>
-                <a href="#proyectos" class="btn-outline">Ver proyectos →</a>
+                <a href="#sobre-mi" class="btn-primary">Conocer mi recorrido</a>
+                <a href="#proyectos" class="btn-outline">Ver proyectos</a>
             </div>
             <div class="centrado reveal scroll-hint">
-                <span>▼ SCROLL ▼</span>
+                <span>Desliza para continuar</span>
             </div>
         </section>
 
@@ -66,9 +70,9 @@
         <section id="sobre-mi" class="seccion sobre-mi">
             <div class="contenedor-seccion reveal">
                 <div class="cyber-badge-container reveal">
-                    <span class="cyber-badge">[PROFILE_RECORD // BIO_DATA]</span>
+                    <span class="cyber-badge">Perfil</span>
                 </div>
-                <h2 class="reveal titulo-seccion">Sobre Mí <span class="cursor">█</span></h2>
+                <h2 class="reveal titulo-seccion">Sobre mí</h2>
                 <hr class="reveal">
 
                 <div class="bio-grid reveal">
@@ -107,46 +111,64 @@
         <section id="proyectos" class="seccion proyectos">
             <div class="contenedor-seccion reveal">
                 <div class="cyber-badge-container reveal">
-                    <span class="cyber-badge">[PORTFOLIO_REPO // ACTIVE_BUILDS]</span>
+                    <span class="cyber-badge">Selección de proyectos</span>
                 </div>
                 <h2 class="reveal titulo-seccion">Proyectos</h2>
                 <hr class="reveal">
-                <p class="centrado reveal">Lista de mis proyectos profesionales y en desarrollo:</p>
+                <p class="reveal">Proyectos personales de desarrollo web y videojuegos.</p>
 
                 <div class="grid-proyectos">
-                    <article class="tarjeta reveal">
-                        <div class="imagen-proyecto imagen-1" role="img" aria-label="Vista previa del Proyecto 1"></div>
+                    <article class="tarjeta tarjeta-destacada reveal">
+                        <div class="imagen-proyecto imagen-1" role="img" aria-label="Vista previa de Página Web"></div>
                         <div class="contenido-tarjeta">
                             <div class="tags-proyecto">
                                 <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
                             </div>
                             <h2>Página Web</h2>
-                            <p>Página web programada en HTML, CSS y JavaScript con diseño avanzado y estilo ciberpunk.</p>
-                            <a href="https://github.com/HectorFM99/Pagina-Web" class="enlace-proyecto" target="_blank" rel="noopener">Ver proyecto →</a>
+                            <p>Portafolio personal creado con HTML, CSS y JavaScript para presentar mis proyectos y experiencia.</p>
+                            <a href="https://github.com/HectorFM99/Pagina-Web" class="enlace-proyecto" target="_blank" rel="noopener">Ver repositorio →</a>
                         </div>
                     </article>
 
                     <article class="tarjeta reveal">
-                        <div class="imagen-proyecto imagen-2" role="img" aria-label="Vista previa del Proyecto 2"></div>
+                        <div class="imagen-proyecto imagen-2" role="img" aria-label="Vista previa de La Sobremesa"></div>
                         <div class="contenido-tarjeta">
                             <div class="tags-proyecto">
-                                <span class="tag">C#</span><span class="tag">Unity</span>
+                                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Docker</span>
                             </div>
-                            <h2>Juego de Cartas</h2>
-                            <p>Juego de cartas en Unity con C#, lógica de barajado, sistemas de movimiento e interfaz de usuario.</p>
-                            <a href="#" class="enlace-proyecto disabled">Próximamente →</a>
+                            <h2>La Sobremesa</h2>
+                            <p>Web moderna de juegos de mesa para navegador con catálogo interactivo, tableros clásicos y Docker.</p>
+                            <a href="https://github.com/HectorFM99/Web-de-juegos-de-mesa" class="enlace-proyecto" target="_blank" rel="noopener">Ver repositorio →</a>
                         </div>
                     </article>
 
                     <article class="tarjeta reveal">
-                        <div class="imagen-proyecto imagen-3" role="img" aria-label="Vista previa del Proyecto 3"></div>
+                        <div class="imagen-proyecto imagen-3" role="img" aria-label="Vista previa de Rastro"></div>
                         <div class="contenido-tarjeta">
                             <div class="tags-proyecto">
-                                <span class="tag">JS</span><span class="tag">App</span>
+                                <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Vite</span>
                             </div>
-                            <h2>App de Tareas</h2>
-                            <p>Aplicación de gestión de tareas desarrollada en JavaScript con lógica propia y almacenamiento local.</p>
-                            <a href="#" class="enlace-proyecto disabled">Próximamente →</a>
+                            <h2>Rastro</h2>
+                            <p>Plataforma web de compraventa de segunda mano desarrollada con React, TypeScript y Redux Toolkit.</p>
+                            <div class="acciones-proyecto">
+                                <a href="https://rastro-hector.netlify.app/" class="enlace-proyecto" target="_blank" rel="noopener">Ver web →</a>
+                                <a href="https://github.com/HectorFM99/rastro-web" class="btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta tarjeta-destacada reveal">
+                        <div class="imagen-proyecto imagen-4" role="img" aria-label="Vista previa de FitVal"></div>
+                        <div class="contenido-tarjeta">
+                            <div class="tags-proyecto">
+                                <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux</span><span class="tag">Vite</span>
+                            </div>
+                            <h2>FitVal</h2>
+                            <p>Aplicación web integral para la gestión de planes, reservas y clases de gimnasio con React y TypeScript.</p>
+                            <div class="acciones-proyecto">
+                                <a href="https://fitval-hector.netlify.app/" class="enlace-proyecto" target="_blank" rel="noopener">Ver web →</a>
+                                <a href="https://github.com/HectorFM99/Fitval-Web" class="btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -157,7 +179,7 @@
         <section id="estudios-certificados" class="seccion estudios-certificados">
             <div class="contenedor-seccion reveal">
                 <div class="cyber-badge-container reveal">
-                    <span class="cyber-badge">[ACADEMIC_RECORD // CREDENTIALS]</span>
+                    <span class="cyber-badge">Formación</span>
                 </div>
                 <h2 class="reveal titulo-seccion">Estudios y Certificados</h2>
                 <hr class="reveal">
@@ -228,7 +250,7 @@
         <section id="contactos" class="seccion contactos">
             <div class="contenedor-seccion reveal">
                 <div class="cyber-badge-container reveal">
-                    <span class="cyber-badge">[COMM_CHANNEL // SECURE_SOCKET]</span>
+                    <span class="cyber-badge">Contacto</span>
                 </div>
                 <h2 class="reveal titulo-seccion">Contactos</h2>
                 <hr class="reveal">
@@ -268,12 +290,7 @@
     </main>
 
     <footer class="pie-pagina">
-        <nav aria-label="Enlaces legales">
-            <a href="#">Aviso legal</a>
-            <a href="#">Política de privacidad</a>
-            <a href="#">Política de cookies</a>
-        </nav>
-        <p>© 2026 Hector Franco Magallo — Todos los derechos reservados.</p>
+        <p>© 2026 Hector Franco Magallo. Todos los derechos reservados.</p>
     </footer>
 
     <script src="js/programacion.js"></script>
