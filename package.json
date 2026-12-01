@@ -21,6 +21,11 @@
   },
   "homepage": "https://github.com/HectorFM99/Pagina-Web#readme",
   "devDependencies": {
+    "http-server": "^14.1.1",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "scrolltrigger": "^1.0.1"
   }
 }
