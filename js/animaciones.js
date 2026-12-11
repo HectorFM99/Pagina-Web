@@ -58,9 +58,9 @@ function initAsciiHero() {
             if (!tmpCtx)
                 return;
             // Calculate dimensions for optimal facial detail
-            // Using 40x60 grid for better facial recognition
-            imageWidth = 40;
-            imageHeight = 60;
+            // Using 30x50 grid for even better facial recognition (more pixels)
+            imageWidth = 30;
+            imageHeight = 50;
             tmpCanvas.width = imageWidth;
             tmpCanvas.height = imageHeight;
             // Draw and process image
@@ -91,8 +91,9 @@ function initAsciiHero() {
     function render() {
         if (!imageData)
             return;
-        const charWidth = 10;
-        const charHeight = 14;
+        // More chars per row for better density
+        const charWidth = 8;
+        const charHeight = 12;
         const cols = Math.ceil(width / charWidth);
         const rows = Math.ceil(height / charHeight);
         activeCtx.clearRect(0, 0, width, height);
@@ -141,7 +142,6 @@ function initAsciiHero() {
         observer.disconnect();
     });
 }
-// Rest of the file
 function setHeaderState() {
     const header = document.querySelector('.site-header');
     if (!header)
