@@ -1,4 +1,5 @@
 "use strict";
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Stone-tone palette optimized for facial recognition with 10 levels
 const asciiPalette = [
     { min: 0, char: ' ', color: '#0c0b0a' },
@@ -20,13 +21,17 @@ function getAsciiIndex(value) {
     return 0;
 }
 function initAsciiHero() {
-    const container = document.querySelector('.hero-ascii-banner');
-    const canvas = document.querySelector('.hero-ascii-canvas');
-    if (!container || !canvas)
+    const containerEl = document.querySelector('.hero-ascii-banner');
+    const canvasEl = document.querySelector('.hero-ascii-canvas');
+    if (!containerEl || !canvasEl)
         return;
-    const activeCtx = canvas.getContext('2d');
-    if (!activeCtx)
+    const ctxEl = canvasEl.getContext('2d');
+    if (!ctxEl)
         return;
+    // Copias ya comprobadas: las funciones internas las ven como no nulas.
+    const container = containerEl;
+    const canvas = canvasEl;
+    const activeCtx = ctxEl;
     const config = {
         fontSize: 14,
         fontWeight: 600,
@@ -97,7 +102,7 @@ function initAsciiHero() {
         const cols = Math.ceil(width / charWidth);
         const rows = Math.ceil(height / charHeight);
         activeCtx.clearRect(0, 0, width, height);
-        activeCtx.font = `${config.fontWeight} ${config.fontSize}px "Space Grotesk", ui-monospace, monospace`;
+        activeCtx.font = `${config.fontWeight} ${config.fontSize}px "JetBrains Mono", ui-monospace, monospace`;
         activeCtx.textBaseline = 'top';
         activeCtx.imageSmoothingEnabled = false;
         let output = '';
@@ -117,7 +122,7 @@ function initAsciiHero() {
         }
         needsRedraw = false;
     }
-    function loop(now) {
+    function loop() {
         if (needsRedraw) {
             render();
         }
@@ -264,7 +269,6 @@ function setupAnimations() {
         });
     });
 }
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function initialize() {
     initAsciiHero();
     setHeaderState();
