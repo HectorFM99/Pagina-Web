@@ -1,38 +1,17 @@
 "use strict";
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const asciiPalette = [
-    { min: 15, char: '·', color: '#383531' },
-    { min: 50, char: '/', color: '#59544e' },
-    { min: 100, char: '$', color: '#908a82' },
-    { min: 160, char: '£', color: '#e5e1da' }
+    { min: 0, char: ' ', color: '#1a1816' },
+    { min: 20, char: '.', color: '#383531' },
+    { min: 40, char: ':', color: '#4a4540' },
+    { min: 60, char: '*', color: '#59544e' },
+    { min: 85, char: '#', color: '#6d6760' },
+    { min: 110, char: 'M', color: '#7f7970' },
+    { min: 135, char: 'W', color: '#908a82' },
+    { min: 160, char: '@', color: '#a99b92' },
+    { min: 190, char: '█', color: '#c7bab0' },
+    { min: 220, char: '▓', color: '#e5d9ce' }
 ];
-function noise(x, y, t) {
-    let v = 0;
-    v += Math.sin(0.8 * x + 0.3 * t) * Math.cos(0.6 * y + 0.2 * t) * 0.5;
-    v += 0.25 * Math.sin(1.6 * x + 1.2 * y + 0.15 * t);
-    v += Math.sin(0.3 * x - 0.4 * t) * Math.cos(0.4 * y + 0.25 * t) * 0.6;
-    v += 0.3 * Math.sin(0.5 * (x + y) + 0.35 * t);
-    v += Math.sin(2.5 * x + 0.1 * t) * Math.cos(2.8 * y - 0.12 * t) * 0.15;
-    return v;
-}
-function calculateValue(x, y, t, spacing) {
-    let elevation = noise(x, y, t);
-    elevation += 0.4 * noise(2.2 * x, 2.2 * y, 0.7 * t);
-    elevation += 0.15 * noise(4.5 * x, 4.5 * y, 0.4 * t);
-    const normalized = Math.max(0, Math.min(1, (elevation + 1.8) / 3.6));
-    const contourPos = (normalized % spacing) / spacing;
-    const isContourLine = contourPos < 0.12 || contourPos > 0.88;
-    let brightness = isContourLine ? Math.round(200 * normalized + 55) : Math.round(140 * normalized);
-    if (isContourLine) {
-        const dx = noise(x + 0.01, y, t) - noise(x - 0.01, y, t);
-        const dy = noise(x, y + 0.01, t) - noise(x, y - 0.01, t);
-        const slope = 12 * Math.sqrt(dx * dx + dy * dy);
-        if (slope > 0.5) {
-            brightness = Math.min(255, brightness + Math.round(40 * slope));
-        }
-    }
-    return brightness;
-}
 function getAsciiIndex(value) {
     for (let i = asciiPalette.length - 1; i >= 0; i--) {
         if (value >= asciiPalette[i].min)
@@ -68,6 +47,9 @@ function initAsciiHero() {
     let animId = 0;
     let frameCount = 0;
     let needsRedraw = true;
+    let imageData = null;
+    let imageWidth = 0;
+    let imageHeight = 0;
     const startTime = performance.now();
     function resize(w, h) {
         width = w;
@@ -77,7 +59,39 @@ function initAsciiHero() {
         activeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         needsRedraw = true;
     }
-    function render(timeSeconds) {
+    function loadProfileImage() {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = 'https://avatars.githubusercontent.com/u/331986084?v=4';
+        img.onload = () => {
+            const tmpCanvas = document.createElement('canvas');
+            const tmpCtx = tmpCanvas.getContext('2d');
+            if (!tmpCtx)
+                return;
+            // Resize image to match aspect ratio and ASCII grid
+            imageWidth = Math.floor(width / config.cellWidth);
+            imageHeight = Math.floor(height / config.cellHeight);
+            tmpCanvas.width = imageWidth;
+            tmpCanvas.height = imageHeight;
+            // Draw image at ASCII resolution
+            tmpCtx.drawImage(img, 0, 0, imageWidth, imageHeight);
+            const data = tmpCtx.getImageData(0, 0, imageWidth, imageHeight);
+            imageData = data.data;
+            needsRedraw = true;
+        };
+        img.onerror = () => console.warn('Failed to load profile image');
+    }
+    function getImageBrightness(x, y) {
+        if (!imageData || x < 0 || y < 0 || x >= imageWidth || y >= imageHeight)
+            return 0;
+        const idx = (Math.floor(y) * imageWidth + Math.floor(x)) * 4;
+        const r = imageData[idx];
+        const g = imageData[idx + 1];
+        const b = imageData[idx + 2];
+        // Luminance formula (ITU-R BT.601)
+        return 0.299 * r + 0.587 * g + 0.114 * b;
+    }
+    function render() {
         const cols = Math.ceil(width / config.cellWidth) + 1;
         const rows = Math.ceil(height / config.cellHeight) + 1;
         activeCtx.clearRect(0, 0, width, height);
@@ -87,13 +101,16 @@ function initAsciiHero() {
         activeCtx.globalAlpha = config.opacity;
         const buckets = asciiPalette.map(() => []);
         for (let r = 0; r < rows; r++) {
-            const ny = (r + 0.5) * config.terrainScale;
             for (let c = 0; c < cols; c++) {
-                const nx = (c + 0.5) * config.terrainScale;
-                const val = calculateValue(nx, ny, timeSeconds, config.contourSpacing);
-                const idx = getAsciiIndex(val);
+                const imgX = (c / cols) * imageWidth;
+                const imgY = (r / rows) * imageHeight;
+                const brightness = getImageBrightness(imgX, imgY);
+                const idx = getAsciiIndex(brightness);
                 if (idx >= 0) {
-                    buckets[idx].push(c * config.cellWidth + config.cellWidth / 2, r * config.cellHeight + config.cellHeight / 2);
+                    buckets[idx].push(
+                        c * config.cellWidth + config.cellWidth / 2,
+                        r * config.cellHeight + config.cellHeight / 2
+                    );
                 }
             }
         }
@@ -110,19 +127,14 @@ function initAsciiHero() {
     }
     function loop(now) {
         frameCount++;
-        if (config.animationEnabled && !reducedMotion) {
-            if (frameCount % config.frameSkip === 0) {
-                render(((now - startTime) / 1000) * config.speed);
-            }
-            animId = requestAnimationFrame(loop);
-            return;
-        }
         if (needsRedraw) {
-            render(0);
+            render();
             needsRedraw = false;
         }
+        animId = requestAnimationFrame(loop);
     }
     resize(container.clientWidth, container.clientHeight);
+    loadProfileImage();
     animId = requestAnimationFrame(loop);
     let resizeTimer = 0;
     const observer = new ResizeObserver((entries) => {
@@ -130,9 +142,7 @@ function initAsciiHero() {
         resizeTimer = requestAnimationFrame(() => {
             const rect = entries[0].contentRect;
             resize(rect.width, rect.height);
-            if (reducedMotion || !config.animationEnabled) {
-                render(0);
-            }
+            loadProfileImage();
         });
     });
     observer.observe(container);
