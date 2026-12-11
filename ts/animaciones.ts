@@ -36,12 +36,17 @@ function getAsciiIndex(value: number): number {
 }
 
 function initAsciiHero(): void {
-  const container = document.querySelector<HTMLElement>('.hero-ascii-banner');
-  const canvas = document.querySelector<HTMLCanvasElement>('.hero-ascii-canvas');
-  if (!container || !canvas) return;
+  const containerEl = document.querySelector<HTMLElement>('.hero-ascii-banner');
+  const canvasEl = document.querySelector<HTMLCanvasElement>('.hero-ascii-canvas');
+  if (!containerEl || !canvasEl) return;
 
-  const activeCtx = canvas.getContext('2d');
-  if (!activeCtx) return;
+  const ctxEl = canvasEl.getContext('2d');
+  if (!ctxEl) return;
+
+  // Copias ya comprobadas: las funciones internas las ven como no nulas.
+  const container: HTMLElement = containerEl;
+  const canvas: HTMLCanvasElement = canvasEl;
+  const activeCtx: CanvasRenderingContext2D = ctxEl;
 
   const config: AsciiConfig = {
     fontSize: 14,
@@ -78,9 +83,9 @@ function initAsciiHero(): void {
       if (!tmpCtx) return;
 
       // Calculate dimensions for optimal facial detail
-      // Using 40x60 grid for better facial recognition
-      imageWidth = 40;
-      imageHeight = 60;
+      // Using 30x50 grid for even better facial recognition (more pixels)
+      imageWidth = 30;
+      imageHeight = 50;
 
       tmpCanvas.width = imageWidth;
       tmpCanvas.height = imageHeight;
@@ -117,13 +122,14 @@ function initAsciiHero(): void {
   function render(): void {
     if (!imageData) return;
     
-    const charWidth = 10;
-    const charHeight = 14;
+    // More chars per row for better density
+    const charWidth = 8;
+    const charHeight = 12;
     const cols = Math.ceil(width / charWidth);
     const rows = Math.ceil(height / charHeight);
 
     activeCtx.clearRect(0, 0, width, height);
-    activeCtx.font = `${config.fontWeight} ${config.fontSize}px "Space Grotesk", ui-monospace, monospace`;
+    activeCtx.font = `${config.fontWeight} ${config.fontSize}px "JetBrains Mono", ui-monospace, monospace`;
     activeCtx.textBaseline = 'top';
     activeCtx.imageSmoothingEnabled = false;
 
