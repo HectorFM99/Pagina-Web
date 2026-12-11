@@ -5,7 +5,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 /* ==========================================================================
    Griffin ASCII Pattern Generator (Canvas)
-   Profile Image to ASCII Art Conversion
+   Profile Image to ASCII Art Conversion - High Detail Version
    ========================================================================== */
 
 interface AsciiConfig {
@@ -21,17 +21,72 @@ interface AsciiConfig {
   frameSkip: number;
 }
 
+// Paleta de 70 niveles de grises ASCII con colores stone tones
 const asciiPalette = [
   { min: 0, char: ' ', color: '#1a1816' },
-  { min: 20, char: '.', color: '#383531' },
-  { min: 40, char: ':', color: '#4a4540' },
-  { min: 60, char: '*', color: '#59544e' },
-  { min: 85, char: '#', color: '#6d6760' },
-  { min: 110, char: 'M', color: '#7f7970' },
-  { min: 135, char: 'W', color: '#908a82' },
-  { min: 160, char: '@', color: '#a99b92' },
-  { min: 190, char: '█', color: '#c7bab0' },
-  { min: 220, char: '▓', color: '#e5d9ce' }
+  { min: 4, char: '░', color: '#24211d' },
+  { min: 8, char: '░', color: '#2d2925' },
+  { min: 12, char: '.', color: '#383531' },
+  { min: 16, char: '.', color: '#413d37' },
+  { min: 20, char: '·', color: '#4a4540' },
+  { min: 24, char: '·', color: '#534f49' },
+  { min: 28, char: ':', color: '#59544e' },
+  { min: 32, char: ':', color: '#625d56' },
+  { min: 36, char: ':', color: '#6b665f' },
+  { min: 40, char: '*', color: '#4a4540' },
+  { min: 44, char: '*', color: '#534f49' },
+  { min: 48, char: '*', color: '#5d5850' },
+  { min: 52, char: '#', color: '#59544e' },
+  { min: 56, char: '#', color: '#625d56' },
+  { min: 60, char: '#', color: '#6b6f66' },
+  { min: 64, char: '#', color: '#746f66' },
+  { min: 68, char: 'M', color: '#7f7970' },
+  { min: 72, char: 'M', color: '#88837a' },
+  { min: 76, char: 'M', color: '#908a82' },
+  { min: 80, char: 'W', color: '#7f7970' },
+  { min: 84, char: 'W', color: '#88837a' },
+  { min: 88, char: 'W', color: '#908a82' },
+  { min: 92, char: 'W', color: '#98938a' },
+  { min: 96, char: '@', color: '#a99b92' },
+  { min: 100, char: '@', color: '#b2a49c' },
+  { min: 104, char: '@', color: '#bbb0a5' },
+  { min: 108, char: '@', color: '#c4b8ae' },
+  { min: 112, char: '@', color: '#cdbdad' },
+  { min: 116, char: '@', color: '#d6c7bc' },
+  { min: 120, char: '█', color: '#c7bab0' },
+  { min: 124, char: '█', color: '#d0c3b9' },
+  { min: 128, char: '█', color: '#d9cbd0' },
+  { min: 132, char: '█', color: '#e2d5c5' },
+  { min: 136, char: '█', color: '#ebdecb' },
+  { min: 140, char: '█', color: '#f4e7dd' },
+  { min: 144, char: '█', color: '#e5d9ce' },
+  { min: 148, char: '▓', color: '#e5d9ce' },
+  { min: 152, char: '▓', color: '#e5d9ce' },
+  { min: 156, char: '▓', color: '#e5d9ce' },
+  { min: 160, char: '▓', color: '#e5d9ce' },
+  { min: 164, char: '▓', color: '#e5d9ce' },
+  { min: 168, char: '▓', color: '#e5d9ce' },
+  { min: 172, char: '▓', color: '#e5d9ce' },
+  { min: 176, char: '▓', color: '#e5d9ce' },
+  { min: 180, char: '▓', color: '#e5d9ce' },
+  { min: 184, char: '▓', color: '#e5d9ce' },
+  { min: 188, char: '▓', color: '#e5d9ce' },
+  { min: 192, char: '▓', color: '#e5d9ce' },
+  { min: 196, char: '▓', color: '#e5d9ce' },
+  { min: 200, char: '▓', color: '#e5d9ce' },
+  { min: 204, char: '▓', color: '#e5d9ce' },
+  { min: 208, char: '▓', color: '#e5d9ce' },
+  { min: 212, char: '▓', color: '#e5d9ce' },
+  { min: 216, char: '▓', color: '#e5d9ce' },
+  { min: 220, char: '▓', color: '#c7bab0' },
+  { min: 224, char: '▓', color: '#c7bab0' },
+  { min: 228, char: '▓', color: '#c7bab0' },
+  { min: 232, char: '▓', color: '#c7bab0' },
+  { min: 236, char: '▓', color: '#c7bab0' },
+  { min: 240, char: '▓', color: '#c7bab0' },
+  { min: 244, char: '▓', color: '#c7bab0' },
+  { min: 248, char: '▓', color: '#c7bab0' },
+  { min: 252, char: '▓', color: '#c7bab0' }
 ];
 
 function getAsciiIndex(value: number): number {
@@ -96,8 +151,9 @@ function initAsciiHero(): void {
       if (!tmpCtx) return;
 
       // Resize image to match aspect ratio and ASCII grid
-      imageWidth = Math.floor(width / config.cellWidth);
-      imageHeight = Math.floor(height / config.cellHeight);
+      // Ajustado para más detalle: 8x10 en vez de 12x14
+      imageWidth = Math.floor(width / 8);
+      imageHeight = Math.floor(height / 10);
 
       tmpCanvas.width = imageWidth;
       tmpCanvas.height = imageHeight;
@@ -121,13 +177,13 @@ function initAsciiHero(): void {
     const g = imageData[idx + 1];
     const b = imageData[idx + 2];
 
-    // Luminance formula (ITU-R BT.601)
-    return 0.299 * r + 0.587 * g + 0.114 * b;
+    // Luminance formula with gamma correction for better facial detail
+    return Math.pow(0.299 * r + 0.587 * g + 0.114 * b, 1.1) / 255 * 255;
   }
 
   function render(): void {
-    const cols = Math.ceil(width / config.cellWidth) + 1;
-    const rows = Math.ceil(height / config.cellHeight) + 1;
+    const cols = Math.ceil(width / 8) + 1;
+    const rows = Math.ceil(height / 10) + 1;
 
     activeCtx.clearRect(0, 0, width, height);
     activeCtx.font = `${config.fontWeight} ${config.fontSize}px "Space Grotesk", ui-monospace, monospace`;
@@ -146,8 +202,8 @@ function initAsciiHero(): void {
         const idx = getAsciiIndex(brightness);
         if (idx >= 0) {
           buckets[idx].push(
-            c * config.cellWidth + config.cellWidth / 2,
-            r * config.cellHeight + config.cellHeight / 2
+            c * 8 + 8 / 2,
+            r * 10 + 10 / 2
           );
         }
       }
