@@ -52,8 +52,8 @@ img { display: block; width: 100%; height: auto; }
 .griffin-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 9999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); }
 .griffin-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
-.hero-ascii-banner { position: relative; width: 100%; aspect-ratio: 1.15; border-radius: 14px; overflow: hidden; background: #0c0b0a; border: 1px solid var(--line); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8); }
-.hero-ascii-canvas { display: block; width: 100%; height: 100%; }
+.hero-ascii-banner { position: relative; width: 100%; min-height: 380px; max-height: 480px; aspect-ratio: 0.85; border-radius: 14px; overflow: hidden; background: #0c0b0a; border: 1px solid var(--line); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8); }
+.hero-ascii-canvas { display: block; width: 100%; height: 100%; font-family: 'Space Grotesk', ui-monospace, monospace; }
 .ascii-badge { position: absolute; bottom: 12px; right: 14px; padding: 4px 10px; border-radius: 6px; background: rgba(17, 17, 17, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); font-family: var(--display); font-size: 0.65rem; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; backdrop-filter: blur(4px); }
 
 .hero-title { margin: 0; font-family: var(--display); font-size: clamp(3rem, 6.5vw, 6.8rem); font-weight: 500; letter-spacing: -0.08em; line-height: 0.98; overflow-wrap: break-word; min-width: 0; }
