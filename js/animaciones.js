@@ -2,13 +2,13 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ==========================================================================
    Retrato ASCII (Canvas 2D)
-   Convierte assets/images/_MG_7480.jpg en arte ASCII de alta densidad:
+   Convierte assets/images/retrato.jpg en arte ASCII de alta densidad:
    1. Se elimina el fondo blanco de la foto (relleno desde los bordes).
    2. Se normaliza el contraste usando solo los píxeles del retrato.
    3. Cada celda de texto promedia su área de la foto (tabla de sumas),
       se realza el detalle (unsharp mask) y se elige el carácter por densidad.
    ========================================================================== */
-const ASCII_SRC = 'assets/images/_MG_7480.jpg';
+const ASCII_SRC = 'assets/images/retrato.jpg';
 // Rampa de caracteres ordenada de menor a mayor "tinta" visual.
 const ASCII_RAMP = ' .,:;-~=+*ic?oxaO0#%&@';
 // Punto de la foto que debe quedar visible al recortar (centro de la cara).
