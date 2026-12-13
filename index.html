@@ -295,7 +295,14 @@
 <span class="kw">const</span> mensaje = {
   para: <span class="s">"hfm1999.0@gmail.com"</span>,
   asunto: <span class="s">"Hablemos de un proyecto"</span>,
-  stack: [<span class="s">"React"</span>, <span class="s">"Node.js"</span>],
+  stack: {
+    frontend: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>,
+               <span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Redux"</span>],
+    backend:  [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"NestJS"</span>],
+    datos:    [<span class="s">"SQL"</span>, <span class="s">"NoSQL"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"MongoDB"</span>],
+    devops:   [<span class="s">"Docker"</span>, <span class="s">"Git"</span>, <span class="s">"CI/CD"</span>],
+    extra:    [<span class="s">"Unity"</span>, <span class="s">"C#"</span>],
+  },
 };
 
 <span class="kw">await</span> hector.<span class="fn">contactar</span>(mensaje);
