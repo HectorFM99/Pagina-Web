@@ -137,6 +137,8 @@ em { font-style: italic; }
 }
 .nav-link:hover, .nav-link[aria-current="location"] { color: var(--fg-primary); }
 .nav-link[aria-current="location"] { background: rgba(249, 245, 239, 0.06); }
+.nav-cv { gap: 8px; margin-left: 8px; padding: 0 16px; border: 1px solid var(--line-strong); color: var(--fg-primary); }
+.nav-cv:hover { border-color: var(--stone-100); background: rgba(249, 245, 239, 0.06); }
 .nav-cta { margin-left: 8px; padding: 0 16px; color: var(--bg); background: var(--stone-100); }
 .nav-cta:hover, .nav-cta[aria-current="location"] { color: var(--bg); background: #fff; }
 .menu-toggle { display: none; }
@@ -459,6 +461,8 @@ em { font-style: italic; }
   .primary-nav li { border-bottom: 1px solid var(--line); }
   .nav-link { width: 100%; min-height: 52px; padding: 0; border-radius: 0; background: none; }
   .nav-link[aria-current="location"] { background: none; }
+  .nav-cv { justify-content: center; margin: 16px 0 0; border-radius: var(--pill); }
+  .primary-nav li:has(.nav-cv) { border-bottom: 0; }
   .nav-cta { justify-content: center; margin: 16px 0 0; border-radius: var(--pill); color: var(--bg); background: var(--stone-100); }
   .primary-nav li:last-child { border-bottom: 0; }
   .wordmark-name { display: none; }
