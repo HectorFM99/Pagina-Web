@@ -388,8 +388,9 @@ em { font-style: italic; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 6px 12px;
   margin-left: 12px;
+  min-width: 32px;
   border: 1px solid var(--line);
   border-radius: var(--r-2);
   color: var(--fg-2);
