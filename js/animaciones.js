@@ -429,6 +429,53 @@ function setupParallax() {
         });
     });
 }
+
+function setupCertificateModal() {
+    const toggle = document.querySelector('.certificate-toggle');
+    const modal = document.getElementById('certificate-modal');
+    const overlay = document.querySelector('.certificate-overlay');
+    const closeBtn = document.querySelector('.certificate-close');
+
+    if (!toggle || !modal || !overlay)
+        return;
+
+    // Abrir modal
+    toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        modal.hidden = false;
+        overlay.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        // Focus trap: move focus to close button
+        closeBtn.focus();
+    });
+
+    // Cerrar al hacer click en el botón de cierre
+    closeBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        modal.hidden = true;
+        overlay.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+    });
+
+    // Cerrar al hacer click en el overlay
+    overlay.addEventListener('click', () => {
+        modal.hidden = true;
+        overlay.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+    });
+
+    // Cerrar con tecla Escape
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            modal.hidden = true;
+            overlay.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+        }
+    });
+}
 function setupAnimations() {
     if (reducedMotion || typeof gsap === 'undefined')
         return;
@@ -474,6 +521,7 @@ function initialize() {
     setupMenu();
     setupActiveNavigation();
     setupProgress();
+    setupCertificateModal();
     if (typeof gsap !== 'undefined') {
         setupAnimations();
         setupParallax();

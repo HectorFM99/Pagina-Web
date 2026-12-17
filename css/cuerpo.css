@@ -381,6 +381,116 @@ em { font-style: italic; }
 
 /* ---------- Formación ---------- */
 .education { padding-block: var(--section-y); border-top: 1px solid var(--line); }
+
+/* ---------- Botón y modal del certificado ---------- */
+.certificate-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-left: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  color: var(--fg-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+  vertical-align: middle;
+}
+.certificate-toggle:hover,
+.certificate-toggle:focus-visible {
+  border-color: var(--fg-primary);
+  background: rgba(249, 245, 239, 0.05);
+  color: var(--fg-primary);
+}
+.certificate-toggle:focus-visible {
+  outline: 2px solid var(--stone-100);
+  outline-offset: 2px;
+}
+
+.certificate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+}
+.certificate-modal[hidden] { display: none; }
+
+.certificate-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 300ms ease;
+  cursor: pointer;
+}
+.certificate-modal:not([hidden]) ~ .certificate-overlay,
+.certificate-overlay:focus-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.certificate-content {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-5);
+  padding: 24px;
+  max-width: 90%;
+  max-height: 90vh;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 300ms var(--ease);
+}
+.certificate-modal:not([hidden]) .certificate-content {
+  transform: scale(1) translateY(0);
+}
+.certificate-content[aria-hidden="false"] {
+  transform: scale(1) translateY(0);
+}
+
+.certificate-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.certificate-close:hover,
+.certificate-close:focus-visible {
+  color: var(--fg-primary);
+}
+
+.certificate-image-container {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.certificate-image-container img {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: var(--r-3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .certificate-toggle { transition: none; }
+  .certificate-overlay { transition: none; }
+  .certificate-content { transition: none; }
+}
 .timeline { border-top: 1px solid var(--line); }
 .timeline-item {
   display: grid;
