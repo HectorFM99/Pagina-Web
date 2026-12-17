@@ -433,6 +433,21 @@ function setupParallax(): void {
   });
 }
 
+function setupCertificatePanel(): void {
+  const toggle = document.querySelector<HTMLButtonElement>('.certificate-toggle');
+  const panel = document.getElementById('certificate-panel');
+  if (!toggle || !panel) return;
+
+  // Cada pulsación alterna entre desplegado y estado original
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Ver certificado de Bootcamp de desarrollo web Full Stack' : 'Ocultar certificado de Bootcamp de desarrollo web Full Stack');
+    panel.classList.toggle('is-open', !isOpen);
+    panel.setAttribute('aria-hidden', String(isOpen));
+  });
+}
+
 function setupAnimations(): void {
   if (reducedMotion || typeof gsap === 'undefined') return;
 
@@ -483,6 +498,7 @@ function initialize(): void {
   setupMenu();
   setupActiveNavigation();
   setupProgress();
+  setupCertificatePanel();
 
   if (typeof gsap !== 'undefined') {
     setupAnimations();

@@ -430,50 +430,18 @@ function setupParallax() {
     });
 }
 
-function setupCertificateModal() {
+function setupCertificatePanel() {
     const toggle = document.querySelector('.certificate-toggle');
-    const modal = document.getElementById('certificate-modal');
-    const overlay = document.querySelector('.certificate-overlay');
-    const closeBtn = document.querySelector('.certificate-close');
-
-    if (!toggle || !modal || !overlay)
+    const panel = document.getElementById('certificate-panel');
+    if (!toggle || !panel)
         return;
-
-    // Abrir modal
-    toggle.addEventListener('click', (event) => {
-        event.stopPropagation();
-        modal.hidden = false;
-        overlay.hidden = false;
-        toggle.setAttribute('aria-expanded', 'true');
-        // Focus trap: move focus to close button
-        closeBtn.focus();
-    });
-
-    // Cerrar al hacer click en el botón de cierre
-    closeBtn.addEventListener('click', (event) => {
-        event.stopPropagation();
-        modal.hidden = true;
-        overlay.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-    });
-
-    // Cerrar al hacer click en el overlay
-    overlay.addEventListener('click', () => {
-        modal.hidden = true;
-        overlay.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-    });
-
-    // Cerrar con tecla Escape
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            modal.hidden = true;
-            overlay.hidden = true;
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.focus();
-        }
+    // Cada pulsación alterna entre desplegado y estado original
+    toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Ver certificado de Bootcamp de desarrollo web Full Stack' : 'Ocultar certificado de Bootcamp de desarrollo web Full Stack');
+        panel.classList.toggle('is-open', !isOpen);
+        panel.setAttribute('aria-hidden', String(isOpen));
     });
 }
 function setupAnimations() {
@@ -521,7 +489,7 @@ function initialize() {
     setupMenu();
     setupActiveNavigation();
     setupProgress();
-    setupCertificateModal();
+    setupCertificatePanel();
     if (typeof gsap !== 'undefined') {
         setupAnimations();
         setupParallax();
