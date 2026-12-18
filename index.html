@@ -246,10 +246,22 @@
       </header>
 
       <div class="timeline">
-        <article class="timeline-item reveal">
-          <span class="timeline-date">2026 — 2026</span>
+        <article class="timeline-item timeline-item-expandable reveal">
+          <div class="timeline-meta">
+            <span class="timeline-date">2026 — 2026</span>
+            <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="diploma-bootcamp" aria-label="Ver diploma del Bootcamp">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
           <div><h3>Bootcamp de desarrollo web Full Stack</h3><p>Formación intensiva en desarrollo web Full Stack: React, TypeScript, Node.js, NestJS, bases de datos SQL y NoSQL y Docker, con proyectos reales en equipo.</p></div>
           <span class="status">FS</span>
+          <div class="timeline-panel" id="diploma-bootcamp" aria-hidden="true">
+            <div class="timeline-panel-inner">
+              <figure class="timeline-diploma">
+                <img src="assets/images/Diploma_Web_Hector_Franco_Magallo.jpg" alt="Diploma del Bootcamp de desarrollo web Full Stack de Hector Franco Magallo" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
         </article>
         <article class="timeline-item reveal">
           <span class="timeline-date">2022 — 2024</span>

@@ -477,7 +477,27 @@ function setupAnimations(): void {
   });
 }
 
+/* Tarjetas desplegables de la formación (diploma) */
+function setupTimelineToggles(): void {
+  document.querySelectorAll<HTMLButtonElement>('.timeline-toggle').forEach((button): void => {
+    const item = button.closest<HTMLElement>('.timeline-item');
+    const panelId = button.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!item || !panel) return;
+
+    button.addEventListener('click', (): void => {
+      const open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Ocultar diploma del Bootcamp' : 'Ver diploma del Bootcamp');
+      panel.setAttribute('aria-hidden', String(!open));
+      if (typeof ScrollTrigger !== 'undefined') window.setTimeout((): void => ScrollTrigger.refresh(), 950);
+    });
+  });
+}
+
 function initialize(): void {
+  setupTimelineToggles();
   initAsciiHero();
   setHeaderState();
   setupMenu();
