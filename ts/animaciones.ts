@@ -433,42 +433,6 @@ function setupParallax(): void {
   });
 }
 
-function setupCertificatePanel(): void {
-  const toggle = document.querySelector<HTMLButtonElement>('.certificate-toggle');
-  const panel = document.getElementById('certificate-panel');
-  if (!toggle || !panel) return;
-
-  const image = panel.querySelector<HTMLImageElement>('img');
-
-  // Al terminar de abrir, altura libre para que se adapte al redimensionar
-  panel.addEventListener('transitionend', (event) => {
-    if (event.target === panel && event.propertyName === 'height' && panel.classList.contains('is-open'))
-      panel.style.height = 'auto';
-  });
-
-  // Cada pulsación alterna entre desplegado y estado original
-  toggle.addEventListener('click', async () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Ver certificado de Bootcamp de desarrollo web Full Stack' : 'Ocultar certificado de Bootcamp de desarrollo web Full Stack');
-    panel.setAttribute('aria-hidden', String(isOpen));
-
-    if (isOpen) {
-      // Cerrar: fijar la altura actual y animar hasta 0
-      panel.style.height = `${panel.scrollHeight}px`;
-      void panel.offsetHeight;
-      panel.classList.remove('is-open');
-      panel.style.height = '0px';
-      return;
-    }
-
-    // Abrir: esperar a la imagen para medir su altura real
-    if (image && !image.complete) await image.decode().catch(() => undefined);
-    panel.classList.add('is-open');
-    panel.style.height = `${panel.scrollHeight}px`;
-  });
-}
-
 function setupAnimations(): void {
   if (reducedMotion || typeof gsap === 'undefined') return;
 
@@ -519,7 +483,6 @@ function initialize(): void {
   setupMenu();
   setupActiveNavigation();
   setupProgress();
-  setupCertificatePanel();
 
   if (typeof gsap !== 'undefined') {
     setupAnimations();

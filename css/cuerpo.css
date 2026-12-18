@@ -382,76 +382,6 @@ em { font-style: italic; }
 /* ---------- Formación ---------- */
 .education { padding-block: var(--section-y); border-top: 1px solid var(--line); }
 
-/* ---------- Botón y modal del certificado ---------- */
-.certificate-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--r-2);
-  color: var(--fg-2);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: transparent;
-  cursor: pointer;
-  transition: border-color 200ms ease, background-color 200ms ease;
-  vertical-align: middle;
-}
-.certificate-toggle:hover,
-.certificate-toggle:focus-visible {
-  border-color: var(--fg-primary);
-  background: rgba(249, 245, 239, 0.05);
-  color: var(--fg-primary);
-}
-.certificate-toggle:focus-visible {
-  outline: 2px solid var(--stone-100);
-  outline-offset: 2px;
-}
-
-.certificate-toggle svg { transition: transform 300ms var(--ease); }
-.certificate-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-
-/* Panel desplegable: ocupa todo el ancho de la fila */
-.certificate-panel {
-  --panel-gap: 24px; /* igual al gap del grid de .timeline-item */
-  --panel-ease: cubic-bezier(0.65, 0, 0.35, 1); /* entrada y salida suaves */
-  grid-column: 1 / -1;
-  height: 0; /* JS anima la altura real */
-  overflow: hidden;
-  margin-top: calc(var(--panel-gap) * -1); /* anula el gap mientras está cerrado */
-  transition: height 800ms var(--panel-ease), margin-top 800ms var(--panel-ease);
-}
-.certificate-panel.is-open { margin-top: 0; }
-.certificate-panel-inner img {
-  display: block;
-  width: 100%;
-  max-width: 900px;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r-3);
-  opacity: 0;
-  transform: translateY(-16px) scale(0.98);
-  transition: opacity 500ms ease, transform 800ms var(--panel-ease);
-}
-.certificate-panel.is-open .certificate-panel-inner img {
-  opacity: 1;
-  transform: none;
-  transition-delay: 150ms;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .certificate-toggle,
-  .certificate-toggle svg,
-  .certificate-panel,
-  .certificate-panel-inner img { transition: none; }
-}
 .timeline { border-top: 1px solid var(--line); }
 .timeline-item {
   display: grid;
@@ -462,7 +392,6 @@ em { font-style: italic; }
   border-bottom: 1px solid var(--line);
   transition: background-color 300ms ease;
 }
-.timeline-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .timeline-date { color: var(--fg-3); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 .timeline-item h3 { font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.1; }
 .timeline-item p { max-width: 60ch; margin-top: 10px; color: var(--fg-2); font-size: 15px; }
@@ -547,8 +476,7 @@ em { font-style: italic; }
   .stack-step + .stack-step { border-top: 1px solid var(--line); }
   .project-pair { grid-template-columns: 1fr; }
   .timeline-item { grid-template-columns: 1fr auto; gap: 12px; }
-  .timeline-item > div:not(.timeline-meta):not(.certificate-panel) { grid-column: 1 / -1; grid-row: 2; }
-  .certificate-panel { --panel-gap: 12px; grid-row: 3; }
+  .timeline-item > div { grid-column: 1 / -1; grid-row: 2; }
   .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .footer-bottom { flex-direction: column; }
 }
